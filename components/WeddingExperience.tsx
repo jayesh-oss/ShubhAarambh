@@ -134,6 +134,8 @@ export default function WeddingExperience() {
   const displayBrand = language === "mr" ? wedding.brandMarathi : wedding.brand;
   const displayBride = language === "mr" ? "साक्षी" : wedding.bride;
   const displayGroom = language === "mr" ? "ऋषिकेश" : wedding.groom;
+  const displayBrideFull = language === "mr" ? "साक्षी मांढरे" : wedding.brideFull;
+  const displayGroomFull = language === "mr" ? "ऋषिकेश वाबळे" : wedding.groomFull;
   const monogram = wedding.monogram[language];
 
   useEffect(() => {
@@ -548,9 +550,9 @@ export default function WeddingExperience() {
               </p>
             )}
             <h1 className="hero-title">
-              {displayGroom}
+              <span className="hero-title__name">{displayGroomFull}</span>
               <i>&</i>
-              {displayBride}
+              <span className="hero-title__name">{displayBrideFull}</span>
             </h1>
             <p className="hero-subtitle">
               {t.request} — {t.at}
