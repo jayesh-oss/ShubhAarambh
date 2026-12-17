@@ -111,7 +111,7 @@ function toIcsDate(value: string) {
 }
 
 export default function WeddingExperience() {
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>("mr");
   const [opened, setOpened] = useState(false);
   const [guestName, setGuestName] = useState("");
   const [mobileNav, setMobileNav] = useState(false);
@@ -135,6 +135,10 @@ export default function WeddingExperience() {
   const displayBride = language === "mr" ? "साक्षी" : wedding.bride;
   const displayGroom = language === "mr" ? "ऋषिकेश" : wedding.groom;
   const monogram = wedding.monogram[language];
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
